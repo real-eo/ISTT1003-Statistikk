@@ -1,0 +1,76 @@
+[STATISTIKK FLASHCARDS]
+hva er populasjon					(alt vi vil si noe om (alle sjokoladeplater maskinen noen gang lager))
+hva er utvalg						(de n vi faktisk måler (5 plater). Vi kan aldri måle hele populasjonen, så vi bruker utvalget til å gjette om den.)
+er populasjon-utvalg enveiskjørt			(nei. Statistikk faget er to reiser: (a) del 2-4 antar at vi kjenner populasjonen og spør "hvordan oppfører utvalg seg?", (b) del 5-6 snur det: vi har utvalget og spør "hva kan vi si om populasjonen?")
+hva er en parameter					(en parameter beskriver populasjonen)
+hva er en statistikk					(en statistikk beregnes fra utvalget)
+hva er µ						(en parameter)
+hva er σ						(en parameter)
+hva er p						(en parameter)
+hva er λ						(en parameter)
+hva er x̄						(en statistikk og et estimat for µ. x̄ = (1/n)*Σxᵢ og er gjennomsnittet for et utvalg, også kalt utvalgsgjennomsnittet)
+hva er s 						(en statistikk og et estimat for σ)
+hva er p̂ 						(en statistikk og et estimat for p)
+forskjell på x og X
+hva er en tetthetskurve
+hva er de ulike datatypene				(kategoriske, diskrete, og kontinuerlige)
+hva er kategoriske datatyper				(grupper uten tallverdi. Oppsummeres med antall og andel)
+hva er diskrete datatyper				(tall du kan telle)
+hva er kontinuerlige datatyper				(tall på en glatt skala)
+hvorfor bryr vi oss om datatyper 			(datatypen bestemmer hvilken modell som passer)
+hvilken modell brukes for kategoriske datatyper		(binomisk)
+hvilken modell brukes for diskrete datatyper		(Poisson)
+hvilken modell brukes for kontinuerlige datatyper	(normalfordeling)
+hva bruker vi figurer til				(plotte data)
+hva brukes et stolpediagram til				(kategorisk eller diskret, høyde = antall eller andel)
+hva brukes et histogram til 				(kontinuerlig. Del tallinjen i intervaller og tell antall punkter i intervallet. Søyle arealet, altså høyde*bredde, representerer andelen) [Viktig tankeskritt: hvis du har enormt mange data og stadig smalere søyler i et histogram, glatter det seg til en kurve. Den kurven er det vi senere kaller tetthetsfunksjonen f(x) (3.2). Histogram er "tetthet for data", f(x) er "tetthet for modellen".]
+hva brukes et boksplott til 				(vise median, kvartiler og uteliggere i én figur)
+hva brukes et spredningsplott til			(sette to variabler opp mot hverandre, ett punkt per observasjon)
+hva er frekvens-/sannsynlighetstetthet		
+hva er relativ frekvenstetthet				(relativ frekvenstetthet er den relative (i forhold til totalt antall målinger) frekvensen av målinger per enhet på x-aksen)
+hva er forskjellen på median og gjennomsnitt		(Forskjellen viser seg ved uteliggere. Data: 2, 4, 4, 5, 10 gir x̄ = 5 og median = 4. Bytter vi 10 med 100 blir x̄ = 23 mens medianen fortsatt er 4. Gjennomsnittet lar seg dra av ekstreme verdier, medianen er robust)
+hva er median						(det midterste tallet i en stigende tallfølge)
+hva er spredningsmål
+hva er en kvartilgruppe					(en kvartilgruppe er et segment som utgjør 25% av tallene i en stigende tallfølge)
+hva er et kvartil					(et kvartil er et av tre tall i en stigende tallfølge som skiller to ulike kvartilgrupper. Betegnes Q₁, Q₂, Q₃. Q₂ er det samme som medianen, mens Q₁ og Q₃ er medianen av tallfølgen som utgjør tallene under og over Q₂. Dersom hele følgen er et partall antall, tas Q₂ MED i utregningen for Q₁ og Q₃) 
+hva er forskjellen på en kvartilgruppe og et kvartil	(gitt en tallfølge, er følgende:  min - [kvartilgruppe 1] - {kvartil Q₁} - [kvartilgruppe 2] - {kvartil Q₂} - [kvartilgruppe 3] - {kvartil Q₃} - [kvartilgruppe 4] - maks.)
+hva er variasjonsbredde					(største minus minste. Den er ustabil, bruker vare to verdier)
+hva er kvartilbredde					(øvre kvartil minus nedre kvartil, bredden på de miderste 50% (robust))
+hva er empirisk varians					(s² = (1/(n−1))*Σ(xᵢ−x̄)²)
+hva er empirisk stardardavvik				(s = √s²)
+hvorfor kvadrerer vi avvikene				(avvikene xᵢ−x̄ summerer alltid til 0 (de som er over og under tar ut hverandre), så uten kvadrering får du ingenting. Kvadrering gjør alle positive og straffer store avvik hardere)
+hvorfor ta kvadratrot for standardavviket		(så standardavviket får samme enhet som dataene (cm, ikke cm²))
+hvorfor n−1 og ikke n når vi regner ut varians		(gjennomsnittet x̄ er det tallet som minimerer summen Σ(xᵢ−a)² over alle valg av a. Dermed, når du flytter målepunktet bort fra utvalgets eget tyngdepunkt x̄ til f.eks det sanne gjennomsnittet μ (eller et annet tall b), kommer du riktignok nærmere noen av tallene i utvalget, men lenger unna de andre - og fordi kvadrerte avvik straffer økte avstander mye hardere enn de belønner reduserte avstander, vil summen alltid bli større for alt som ikke er x̄, inkludert µ. Så avstandene målt fra x̄ er nødvendigvis litt mindre enn avstandene fra det sanne, ukjente µ. Derfor, for å kompensere for den kunstig lave spredningen, deler vi heller med n-1 i nevneren. Grunnen til at vi velger n-1 er kjent som Bessels korreksjon.)
+hva er kovarians					(kovarians er nøyaktig det samme som korrelasjon bare med måleenhetene (skalaen) istedenfor. Det blander sammen "hvor godt de henger sammen" med "hvor store tallene er". Derfor kan tallet bli alt fra minus uendelig til pluss uendelig (f.eks. 4500 kr*timer). cov(x, y) = Σ((xᵢ−x̄)*(yᵢ−ȳ)) / (n−1))
+hvorfor beholder vi kovarians i det hele tatt		(fordi i mange regnestykker trenger du størrelsen på svingningene, ikke bare hvor stram linjen er. Eksemplelvis: hvis du skal lage en linje som spår fremtiden, holder det ikke å vite at korrelasjonen er 0.9, du må vite hvor mye Y stiger når X stiger med 1. Til det bruker du kovariansen delt på variansen. Av den grunn er måleenheten nyttig informasjon ettersom at når du deler kovarians på varians, strykes X-enhet mot X-enhet, og du sitter igjen med Y-enhet per X-enhet - som er selve definisjonen på et stigningstall; a = cov(x, y)/var(x))
+hva er sammenhengen med cov og r			(cov forteller deg retningen på sammenhengen mellom to variabler, r forteller deg både retningen og deres relative styrke. r finner du ved å dele kovariansen på deres empirisk standardavvik; r = cov(x, y)/(s_x * s_y))
+hvordan finner vi minste kvadratsums rette linje	(gitt at a = ȳ - bx̄, så vil dette være de ulike måtene: [b = Σ((xᵢ−x̄)*(yᵢ−ȳ)) / Σ((xᵢ−x̄)²)], [b = cov(x, y) / var(x)], [b = r * √(Σ((yᵢ−ȳ)²)/(n−1)) / √(Σ((xᵢ−x̄)²)/(n−1))])
+hva er utfallsrom					(utfallsrommet er mengden av alle mulige utfall; terning: {1,…,6})
+hva er en hendelse					(en hendelse er en delmengde; A = "partall" = {2,4,6})
+hva er sannsynlighet					(sannsynligheten P(A) er et tall mellom 0 og 1 som du kan tenke på som "andelen av gangene A inntrekker på sikt". Det knytter seg direkte til andeler fra kategoriske-, diskrete-, og kontinuerlige datatyper)
+hva er komplementregelen				(P(ikke A) = 1 − P(A))
+hva er de tre grunnreglene				(P(A) >= 0; P(hele rommet) = 1; P(ikke A) = 1 - P(A). Den sist nevnte heter komplementreglen, og er en av de mest brukte snarveiene: "minst én" regnes ofte lettest som 1 - "ingen")
+hva er addisjonsreglen					(P(A∪B) = P(A) + P(B) − P(A∩B), også kalt "A eller B". Tegn et Venn-diagram: hvis du bare legger sammen P(A) og P(B), er området der begge skjerer talt to ganger, så du trekker det fra én gang.)
+hva er disjunkte hendelser				(disjunkte hendelser er hendelser i sannsynlighetsregning som ikke kan skje samtidig og ikke har noen felles utfall. F.eks Terningkast: Å få et partall og å få et oddetall i ett kast er disjunkte hendelser, fordi ingen tall er både partall og oddetall. Hvis A og B er to disjunkte hendelser, er P(A∩B) = 0)
+hva er multiplikasjonsprinsippet (kombinatorikk)	(hvis alle utfall er like sannsynlige: P(A) = (antall gunstige)/(antall mulige). Da blir oppgaven å telle. Grunnlaget er multiplikasjonsprinsippet: hvis du har n₁ valg i første steg og n₂ i neste, er det n₁*n₂ kombinasjoner.)
+hva er multiplikasjonsreglen for uavhegige hendelser	(når utfallet av én hendelse ikke påvirker den neste, ganger du sannsynlighetene direkte: \(P(A \text{ og } B) = P(A) \cdot P(B)\).)
+hva er en ordnet kombinasjon med tilbakelegging		(formel: nʳ (n valg hver gang). PIN-kode på 4 sifre: 10⁴)
+hva er en ordnet kombinasjon uten tilbakelegging	(formel: nPr = n!/(n−r)! (n valg, så n−1, så n−2, ...). 5 personer i en kø: 5! = 120)	
+hva er en uordnet kombinasjon uten tilbakelegging	(formel: nCr = n!/(r!*(n−r)!). Samme som forrige, men rekkefølgen teller ikke, så vi deler på de r! måtene samme utvalg kan ordnes på. Velge 2 av 5 til en komité: 5*4/2 = 10. Husk dette: nCr kommer tilbake som selve «hvilke av forsøkene lyktes?»-leddet i binomisk fordeling.)
+hva er sannsynligheten for at A gitt at B har skjedd	(P(A|B) = P(A∩B)/P(B). Intuisjon: vi krymper hele verden ned til bare B, og spør hvor stor andel av den lille verdenen som også er A)
+hva er multiplikasjonsreglen (sannsynlighet)		(multiplikasjonsregelen sier at sannsynligheten for at begge to hendelser A og B inntreffer, er lik sannsynligheten for at A inntreffer ganger sannsynligheten for at B inntreffer gitt at A allerede har skjedd. P(A∩B) = P(A|B)*P(B).)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konsepttre: ISTX100Y Statistikk</title>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--ln:#8a9099;--up:#1a6fd4;--dn:#d4691a;--nd:#111;--nt:#fff;--pn:#f1f1ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#eee;--mut:#9a9a9a;--ln:#566;--up:#5aa2ff;--dn:#ff9a4d;--nd:#eee;--nt:#111;--pn:#202226}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#eee;--mut:#9a9a9a;--ln:#566;--up:#5aa2ff;--dn:#ff9a4d;--nd:#eee;--nt:#111;--pn:#202226}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:14px 16px 4px;max-width:900px}
+h1{font:400 26px/1.1 Impact,"Arial Narrow Bold","Franklin Gothic Medium",sans-serif;letter-spacing:.5px;margin:0 0 6px}
+p{margin:4px 0;color:var(--mut)}a{color:var(--up)}
+.k b{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}
+.w{overflow-x:auto;padding:0 8px}
+svg{display:block;margin:0 auto;max-width:none}
+.e{stroke:var(--ln);stroke-width:1}.s{stroke-dasharray:3 4;opacity:.55}
+.n{cursor:pointer}.n circle{fill:var(--nd)}.n .i{fill:var(--nt);font:600 11px system-ui,sans-serif;text-anchor:middle}
+.n .l{fill:var(--fg);font:11px system-ui,sans-serif;text-anchor:middle}
+.big{font:400 30px Impact,"Arial Narrow Bold",sans-serif;fill:var(--fg);text-anchor:middle;letter-spacing:1px}
+.dim{opacity:.18}.e.dim{opacity:.07}
+.n.up circle{fill:var(--up)}.n.dn circle{fill:var(--dn)}.n.me circle{stroke:var(--fg);stroke-width:3}
+.e.up{stroke:var(--up);stroke-width:2}.e.dn{stroke:var(--dn);stroke-width:2}
+#p{position:sticky;bottom:0;background:var(--pn);border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));font-size:13px}
+#p button{font:inherit;background:none;border:1px solid var(--ln);border-radius:12px;padding:1px 8px;margin:2px 3px 2px 0;color:var(--fg);cursor:pointer}
+#p .t{font-weight:600;margin-bottom:3px}
+
+:root{--ok:#62b939}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#87ff4e}}
+:root[data-theme="dark"]{--ok:#87ff4e}
+.e.done{stroke:var(--ok);stroke-width:2}
+.n.done circle{fill:var(--ok)}
+.n.me circle{fill:var(--nd)}
+.n.dim circle{fill:var(--nd)}
+.e.dim{stroke:var(--ln);stroke-width:1}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#p label{white-space:nowrap;cursor:pointer;font-weight:600}
+#p input{width:18px;height:18px;vertical-align:-4px;margin-right:4px;accent-color:var(--ok)}
+#zb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;display:flex;gap:4px;z-index:5}
+#zb button{font:600 14px system-ui,sans-serif;min-width:32px;height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer}
+header{padding-top:52px}
+.n.me.done circle{fill:color-mix(in srgb,var(--nd) 45%,var(--ok))}
+#zb button.rs{background:#d33;border-color:#d33;color:#fff}
+#sb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;z-index:5;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);font:600 14px system-ui,sans-serif;cursor:pointer;user-select:none}
+#sb.on{background:var(--nd);color:var(--bg);border-color:var(--nd)}
+#sb input{position:absolute;opacity:0;pointer-events:none}
+#sb .tk{width:28px;height:16px;border-radius:8px;background:var(--ln);position:relative;transition:background .15s}
+#sb .tk::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);transition:left .15s}
+#sb.on .tk{background:var(--bg)}
+#sb.on .tk::after{left:14px;background:var(--nd)}
+#sb:has(input:focus-visible){outline:2px solid var(--up);outline-offset:2px}
+</style></head><body>
+<header><h1>Konsepttre: ISTX100Y Statistikk</h1>
+<p>Start øverst, slutt nederst. Linjene går fra forkunnskap (over) til begrepet som bygger på den (under). Trykk på en node. Trykk på bakgrunnen eller en linje for å fjerne markeringen, og kryss av «Gjennomført» i panelet nederst (eller trykk mellomrom) for å merke den grønn. Bruk knappene øverst til høyre, eller Ctrl + musehjul, for å zoome.</p>
+<p class="k"><b style="background:var(--up)"></b>trenger (over)<b style="background:var(--dn)"></b>åpner for (under) · Forklaringene står i <a href="https://claude.ai/artifact/8foJQtyDZyR6PZ1hTSJEgT" target="_blank" rel="noopener">dokumentet</a> under samme nummer.</p></header>
+<div id="zb"><button data-z="out" title="Zoom ut">−</button><button data-z="in" title="Zoom inn">+</button><button data-z="fit" title="Tilpass bredden">Tilpass</button><button data-z="reset" class="rs" title="Tilbakestill zoom">Reset</button></div>
+<label id="sb" title="Tving rekkefølge: en node kan bare merkes gjennomført når alle foregående er gjennomført"><input type="checkbox" id="sw"><span class="tk"></span>Tvungen progresjon</label>
+<div class="w"><svg id="g"></svg></div>
+<div id="p"><div class="t">Ingen node valgt</div>Trykk på en sirkel for å se hva du må kunne først og hva den leder til.</div>
+<script>
+const D=`0.1|Summetegnet Σ|
+0.2|Areal under kurve (integral)|
+1.1|Populasjon og utvalg|0.1
+1.2|Datatyper|1.1
+1.3|Figurer|1.2
+1.4|Gjennomsnitt og median|1.1
+1.5|Spredningsmål (n−1)|1.4
+1.6|Korrelasjon (empirisk)|1.3,1.5
+1.7|Minste kvadraters linje|1.4,1.6
+2.1|Utfallsrom og sannsynlighet|1.1
+2.2|Addisjonsregelen|2.1
+2.3|Kombinatorikk|2.1
+2.4|Betinget sannsynlighet|2.2
+2.5|Uavhengige hendelser|2.4
+2.6|Total sannsynlighet|2.4
+2.7|Bayes’ regel|2.6
+3.1|Stokastisk variabel (diskret)|1.2,2.6
+3.2|Kontinuerlig variabel, tetthet|0.2,1.3,3.1
+3.3|Forventningsverdi|1.4,3.1,3.2
+3.4|Varians og SD|1.5,3.3
+3.5|Lineær transformasjon|3.3,3.4
+3.6|Simultan- og marginalfordeling|2.5,3.1
+3.7|Kovarians og korrelasjon (teori)|1.6,3.3,3.6
+3.8|Lineærkombinasjoner|3.5,3.7
+4.1|Uniform|3.2,3.4
+4.2|Binomisk forsøksrekke|2.5,3.1
+4.3|Binomisk fordeling|2.3,3.8,4.2
+4.4|Geometrisk fordeling|3.1,4.2
+4.5|Poissonprosess|2.5,3.3
+4.6|Fra binomisk til Poisson|4.3,4.5
+4.7|Poissonfordelingen|4.5,4.6
+4.8|Eksponentialfordelingen|3.2,4.5,4.7
+4.9|Pålitelighet og sviktrate|3.2,4.8
+4.10|Weibull og systemer|2.5,4.8,4.9
+4.11|Normalfordelingen|3.2,3.4
+4.12|Standardnormal, standardisering|3.5,4.11
+4.13|Kritiske verdier z|4.12
+4.14|Normale lineærkomb., X̄|3.8,4.11,4.12
+4.15|Sentralgrenseteoremet|3.8,4.14
+4.16|Normaltilnærminger|4.3,4.7,4.15
+5.1|Punktestimering|1.5,3.3,3.4
+5.2|Standardfeil|3.8,4.3,4.7,4.14,5.1
+5.3|KI for µ (σ kjent)|4.13,4.14,5.2
+5.4|Tolkning og bredde|5.3
+5.5|t-fordelingen, KI (σ ukjent)|4.14,5.1,5.3,5.4
+5.6|KI for p og λ|4.16,5.2,5.3
+5.7|Hypotesetesting|4.13,4.14,5.2,5.5
+5.8|P-verdi|2.7,5.7
+5.9|Feiltyper og teststyrke|4.14,5.7
+5.10|Test for p|4.16,5.6,5.7
+6.1|Regresjonsmodellen|1.7,3.7,4.11
+6.2|Estimering av β|1.7,5.1,6.1
+6.3|S² og SE(β̂₁)|1.5,6.2
+6.4|KI og test for β₁|5.5,5.7,5.8,6.3
+6.5|R²|1.6,6.3
+6.6|Residualer og modellsjekk|6.1,6.2
+6.7|Lese Python-utskrift|6.4,6.5,6.6`;
+const N={},L=[];
+D.split("\n").forEach(r=>{const[a,b,c]=r.split("|");N[a]={id:a,nm:b,pa:c?c.split(","):[],ch:[]};L.push(N[a])});
+const AN={},fa=id=>AN[id]??(AN[id]=new Set(N[id].pa.flatMap(p=>[p,...fa(p)])));
+L.forEach(n=>{n.pa=n.pa.filter(p=>!n.pa.some(q=>q!=p&&fa(q).has(p)))});
+L.forEach(n=>n.pa.forEach(p=>N[p].ch.push(n.id)));
+const dp=n=>n.d??(n.d=n.pa.length?1+Math.max(...n.pa.map(p=>dp(N[p]))):0);
+L.forEach(dp);
+const G=id=>{const[a,b]=id.split(".").map(Number);return a==0?(b==1?0:2):a==1?0:a==2?1:a==3?2:a==4?(b<=4?3:b<=10?4:5):a==5?6:7};
+const num=(x,y)=>x.localeCompare(y,"en",{numeric:true});
+const R=Math.max(...L.map(n=>n.d))+1,C=130,GY=104,r=15,T=80;
+const ly=Array.from({length:R},()=>[]);L.forEach(n=>ly[n.d].push(n));
+const ro=a=>a.forEach((n,i)=>n.o=i-(a.length-1)/2);
+ly.forEach(a=>{a.sort((x,y)=>G(x.id)-G(y.id)||num(x.id,y.id));ro(a)});
+const bc=(n,k)=>{const q=n[k].map(i=>N[i].o);return q.length?q.reduce((x,y)=>x+y)/q.length:n.o};
+for(let t=0;t<10;t++){for(let d=1;d<R;d++){ly[d].sort((x,y)=>bc(x,"pa")-bc(y,"pa"));ro(ly[d])}
+for(let d=R-2;d>=0;d--){ly[d].sort((x,y)=>bc(x,"ch")-bc(y,"ch"));ro(ly[d])}}
+const M=Math.max(...ly.map(a=>a.length)),W=M*C+60;
+ly.forEach((a,d)=>a.forEach((n,i)=>{n.x=W/2+(i-(a.length-1)/2)*C;n.y=T+d*GY}));
+const H=T+(R-1)*GY+110;
+let h=`<text class="big" x="${W/2}" y="40">START</text><text class="big" x="${W/2}" y="${H-24}">SLUTT</text>`;
+L.forEach(n=>n.pa.forEach(p=>{const a=N[p];h+=`<line class="e" data-a="${a.id}" data-b="${n.id}" x1="${a.x}" y1="${a.y}" x2="${n.x}" y2="${n.y}"/>`}));
+const wrap=s=>{const o=[];let c="";s.split(" ").forEach(w=>{if((c+" "+w).trim().length>19&&c){o.push(c);c=w}else c=(c+" "+w).trim()});o.push(c);return o};
+L.forEach(n=>{h+=`<g class="n" data-id="${n.id}" transform="translate(${n.x},${n.y})"><circle r="${r}"/><text class="i" y="4">${n.id}</text>${wrap(n.nm).map((t,i)=>`<text class="l" y="${r+14+i*12}">${t}</text>`).join("")}</g>`});
+const g=document.getElementById("g");
+g.setAttribute("viewBox",`0 0 ${W} ${H}`);g.innerHTML=h;
+const anc=(id,s=new Set)=>{N[id].pa.forEach(p=>{if(!s.has(p)){s.add(p);anc(p,s)}});return s};
+const des=(id,s=new Set)=>{N[id].ch.forEach(p=>{if(!s.has(p)){s.add(p);des(p,s)}});return s};
+const P=document.getElementById("p");
+let sel=null,done=new Set,strict=false;
+try{done=new Set(JSON.parse(localStorage.getItem("kt-done")||"[]"))}catch(e){}
+try{strict=localStorage.getItem("kt-strict")=="1"}catch(e){}
+const save=()=>{try{localStorage.setItem("kt-done",JSON.stringify([...done]))}catch(e){}};
+const lk=i=>strict&&!done.has(i)&&[...fa(i)].some(a=>!done.has(a));
+function tog(i){if(done.has(i)){done.delete(i);if(strict)des(i).forEach(d=>done.delete(d))}else if(!lk(i))done.add(i);save();info();paint()}
+function paint(){
+ document.getElementById("sb").classList.toggle("on",strict);document.getElementById("sw").checked=strict;
+ const A=sel?anc(sel):new Set,B=sel?des(sel):new Set;
+ g.querySelectorAll(".n").forEach(e=>{const i=e.dataset.id;
+  e.setAttribute("class","n"+(sel?(i==sel?" me":A.has(i)?" up":B.has(i)?" dn":" dim"):"")+(lk(i)&&i!=sel?" dim":"")+(done.has(i)?" done":""))});
+ g.querySelectorAll(".e").forEach(e=>{const a=e.dataset.a,b=e.dataset.b;let c="e";
+  if(sel){const up=(A.has(a)||a==sel)&&(A.has(b)||b==sel),dn=(B.has(b)||b==sel)&&(B.has(a)||a==sel);c+=up?" up":dn?" dn":" dim"}
+  if(lk(a)||lk(b))c="e dim";else if(done.has(a)&&done.has(b))c+=" done";e.setAttribute("class",c)})}
+function info(){
+ if(!sel){P.innerHTML=`<div class="t">Ingen node valgt</div>Trykk på en sirkel for å se hva du må kunne først og hva den leder til.`;return}
+ const bt=a=>[...a].sort(num).map(i=>`<button data-id="${i}">${i} ${N[i].nm}</button>`).join("")||"<i>ingen</i>";
+ const n=N[sel],bl=lk(sel)?`<div>Låst. Fullfør først: ${bt([...fa(sel)].filter(a=>!done.has(a)&&N[a].pa.every(p=>done.has(p))))}</div>`:"";
+ P.innerHTML=`<div class="r"><div class="t">${sel} ${n.nm}</div><label><input type="checkbox" id="ck" ${done.has(sel)?"checked":""} ${lk(sel)?"disabled":""}> Gjennomført</label></div><div><span style="color:var(--up)">Trenger direkte:</span> ${bt(n.pa)}</div><div><span style="color:var(--dn)">Åpner for direkte:</span> ${bt(n.ch)}</div>${bl}`}
+document.addEventListener("click",e=>{
+ if(e.target.closest("#zb")||e.target.closest("#sb")||(e.target.closest("#p")&&!e.target.closest("button")))return;
+ const t=e.target.closest("[data-id]");sel=t?t.dataset.id:null;info();paint()});
+P.addEventListener("change",e=>{if(e.target.id=="ck")tog(sel)});
+document.getElementById("sw").addEventListener("change",e=>{strict=e.target.checked;try{localStorage.setItem("kt-strict",strict?"1":"0")}catch(x){}info();paint()});
+const wr=document.querySelector(".w");let z=1;const z0=Math.min(1,(wr.clientWidth-16)/W);
+function zoom(nz){nz=Math.min(2.5,Math.max(.2,nz));const top=g.getBoundingClientRect().top+scrollY,cx=(wr.scrollLeft+wr.clientWidth/2)/z,cy=(scrollY+innerHeight/2-top)/z;z=nz;g.setAttribute("width",W*z);g.setAttribute("height",H*z);wr.scrollLeft=cx*z-wr.clientWidth/2;scrollTo(scrollX,top+cy*z-innerHeight/2)}
+document.getElementById("zb").addEventListener("click",e=>{const k=e.target.dataset.z;if(k=="in")zoom(z*1.25);if(k=="out")zoom(z/1.25);if(k=="reset")zoom(z0);if(k=="fit")zoom(Math.min(1.5,(wr.clientWidth-16)/W))});
+wr.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoom(z*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
+document.addEventListener("keydown",e=>{if(e.code!="Space"||!sel)return;if(e.target.closest&&e.target.closest("button,input"))return;e.preventDefault();tog(sel)});
+zoom(z0);
+info();paint();
+</script></body></html>
